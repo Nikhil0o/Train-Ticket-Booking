@@ -3,10 +3,68 @@
  */
 package org.example;
 
+import org.example.Entities.User;
+import org.example.services.userBookingService;
+import org.example.util.userServiceUtil;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.UUID;
+
+
 public class App {
     
     public static void main(String[] args) {
-       
-        
+       System.out.println("Running Ticket Booking Plateform");
+       Scanner sc=new Scanner(System.in);
+       int option=0;
+       userBookingService userBookingService;
+       try {
+           userBookingService=new userBookingService();
+       } catch (Exception e) {
+           System.out.println(e);
+           return;
+       }
+       while(option!=7){
+           System.out.print("Choose the option");
+           System.out.print("1. Sign Up");
+           System.out.print("2. Login ");
+           System.out.print("3. Fetch Booking");
+           System.out.print("4. Search Train");
+           System.out.print("5. Book a Seat");
+           System.out.print("6. Cancel My Ticket");
+           System.out.print("7. Exit the app");
+           option =sc.nextInt();
+           switch (option){
+               case 1 :
+                   System.out.print("Enter your name");
+                   String nameToSignup=sc.next();
+                   System.out.print("Enter Your Password");
+                   String passwordToSignUp=sc.next();
+                   User userToSignUp=new User(nameToSignup,passwordToSignUp,
+                           userServiceUtil.hashPashword(passwordToSignUp),
+                           new ArrayList<>(), UUID.randomUUID().toString());
+                   userBookingService.signup(userToSignUp);
+                   break;
+               case 2 : System.out.print("Enter your name");
+                        String nameToLogin=sc.next();
+                        System.out.print("Enter Your Password");
+                        String passwordToLogin=sc.next();
+                        User userToLogin=new User(nameToLogin,passwordToLogin,
+                            userServiceUtil.hashPashword(passwordToLogin),
+                            new ArrayList<>(), UUID.randomUUID().toString());
+                            userBookingService.signup(userToLogin);
+                        try{
+                            userBookingService =new userBookingService(userToLogin);
+                        }
+                        catch (Exception ex){
+                            return;
+                        }
+                        break;
+               case 3 : System .out.print("Fetching your booking");
+                        userBookingService.fetchBooking();
+                        break;
+           }
+       }
     }
 }
